@@ -1,0 +1,82 @@
+{
+  "name": "cognitivecodemap",
+  "displayName": "CognitiveCodeMap",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cognitive-sidebar",
+          "title": "Cognitive Map",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+        "cognitive-sidebar": [
+            {
+                "type": "tree",
+                "id": "cognitiveCodeMap.structure",
+                "name": "1. Code Structure (AST)",
+                "visibility": "visible"
+            },
+            {
+                "type": "webview",
+                "id": "cognitiveCodeMap.contextWebview",
+                "name": "2. AI Context (LLM)",
+                "visibility": "visible"
+            }
+        ]
+    },
+    "commands": [
+      {
+        "command": "cognitiveCodeMap.generateContext",
+        "title": "Generate Context",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "cognitiveCodeMap.generateContext",
+          "when": "view == cognitiveCodeMap.context",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
